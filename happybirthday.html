@@ -1,0 +1,310 @@
+<!html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>happy birthday babi!</title>
+  <style>
+    body {
+    font-family: “Poppins”, sans-serif;
+    text-align: center;
+    background-color: #ffd6d6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* keeps horizontal scroll hidden */
+    overflow-y: auto;   /* allows vertical scrolling */
+    }
+
+
+    .page {
+      display: none;
+      padding: 50px 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .active {
+      display: block;
+    }
+
+    img {
+      width: 200px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(255, 105, 97, 0.3);
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      color: #ff6b6b;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px #ffc4c4;
+    }
+
+    p {
+      color: #9c4c4c;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #ff9f9f;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(255, 150, 150, 0.3);
+    }
+
+    button:hover {
+      background-color: #ff7b7b;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti animation */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      top: 0;
+      opacity: 0.8;
+      animation: fall 3s linear infinite;
+      border-radius: 50%;
+      z-index: 100;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); }
+    }
+
+    /* Modal popup */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 230, 230, 0.8);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .modal-content {
+      background-color: #fff0f0;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(255, 140, 140, 0.4);
+      max-width: 320px;
+      max-height: 80vh;          /* limit height to 80% of screen */
+      text-align: center;
+      animation: popIn 0.5s ease;
+      position: relative;
+      overflow-y: auto;           /* allows vertical scroll */
+      overflow-x: hidden;         /* hides horizontal scroll */
+      scrollbar-width: thin;      /* optional: makes scrollbar thin */
+      scrollbar-color: #ffb3b3 #fff0f0; /* optional: pastel scrollbar */
+    }
+
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h2 {
+      color: #ff6b6b;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: #b84a4a;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+
+    .cake {
+      font-size: 60px;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff7b7b;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+    }
+
+    .close-btn {
+      background-color: #ff9f9f;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background-color: #ff7b7b;
+    }
+
+    /* Sad emoji animation */
+    .sad-emoji {
+      font-size: 60px;
+      animation: sadBounce 1.5s infinite ease-in-out;
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes sadBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div id="page1" class="page active">
+    <img src="https://scontent.fcrk2-3.fna.fbcdn.net/v/t1.15752-9/551319728_1338696507808508_2185551767451985152_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=107&ccb=1-7&_nc_sid=0024fc&_nc_ohc=mxY5s2jHyysQ7kNvwGrYIGX&_nc_oc=Adm8bYqJ9YNq5Nc8NV4WVscun54ZJhF0RCZx6k9Y4G6eVC10rtiXzE13WTUhYGBSqmY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fcrk2-3.fna&oh=03_Q7cD3gFQf69OfMacAwGaKNQSYDSZAZGKaHBs1-bnjFTBQ4Al2A&oe=69244228" alt="Birthday Image">
+    <h1>happy birthday babiiii!</h1>
+    <p>plz click da button!</p>
+    <button onclick="goToPage2()">here babi!</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page">
+    <img src="https://scontent.fcrk2-4.fna.fbcdn.net/v/t1.15752-9/495075064_1389116376206682_5319268492033224143_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_ohc=STeO4R8VdEIQ7kNvwGqldoQ&_nc_oc=AdkoWuX00Y4Y7zyQPP5zo8FS8KbHOkrfJWNFlADAYcanuecqqX2JqnMWT_O97sC7jVk&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fcrk2-4.fna&oh=03_Q7cD3gGBhtPNg6e5uhRuvCOsf67IpQg5f3t1AGxq6MG0Ckn-BA&oe=69245527" alt="Another Image">
+    <p>do you want to proceed? hehe</p>
+    <button onclick="showModal()">yiz!</button>
+    <button onclick="goToPage3()">no.</button>
+  </div>
+
+  <!-- Page 3 (No clicked page) -->
+  <div id="page3" class="page">
+    <div class="sad-emoji">🥺</div>
+    <h2>noo, let’s try again babiii :((</h2>
+    <button onclick="goBackToStart()">go backkk</button>
+  </div>
+
+  <!-- Modal Popup -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="cake">🎂</div>
+      <h2>YAYYYY!</h2>
+      <h2>happy birthday babiii! 🎈</h2>
+      <p>it's your 17th birthday!💕 yaayy HAHAHA sana nagustuhan mo gift ko for youu, wala kasi akong pambili ng proper gift for you kaya ito lang nagawa koo huhu</p>
+      <p>sana naenjoy mo yung day mo babii, and sana kahit today lang, nakalimutan mo muna lahat ng worries mo. please always keep it mind na i will always be proud of you,</p>
+      <p>hindi lang yun, i appreciate very single little effort na binibigay mo for me. kaya, please don't ever think na just because nag aaway tayo, less na yung pagmamahal ko sayo. i will always love you babi, don't you ever forget that.</p>
+      <p>speaking of away, surri if makulit ako masyado and parang lagi na lang kita inaaway. sometimes kasi overstimulated talaga ako, and minsan ang gusto ko lang is yung comfort from you, eh minsan kasi natataon naman na nagpapasaway ka or nagagalit ka agad sakin kaya tuloy pareho na tayo nagagalit sa isa't isa</p>
+      <p>but please don't take it as inaaway pag pinagsasabihan kita owkiee? gusto ko lang na maturuan ka, it's for you naman kasi, and hindi rin namna mali sinasabi ko talag, alam ko alam mo rin yun (nagrerefuse ka lang talaga minsan HAHAHAH)</p>
+      <p>but that's okay, as long as kaya ko pa, i will always ALWAYSS love you kahit ano ka pa, don't you ever forget that. 💕</p>
+      <p>i love you so much babi! my cutie babi, my handsome babi, my smart babi, my sooooooooo talented babi, and my one and only babi </p>
+      <p>happy birthday, and i wish you all the best! mwaaa! ^3^</p>
+      <button class="close-btn" onclick="closeModal()">i love you babiii!</button>
+    </div>
+  </div>
+
+  <!-- Audio element -->
+  <audio id="birthdaySong" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3dc0dcb90a.mp3?filename=happy-birthday-11863.mp3"></audio>
+
+  <script>
+    function goToPage2() {
+      showPage("page2");
+    }
+
+    function goToPage3() {
+      showPage("page3");
+    }
+
+    function goBackToStart() {
+      showPage("page1");
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function showModal() {
+      const modal = document.getElementById("modal");
+      modal.style.display = "flex";
+      createConfetti();
+      playMusic();
+      createHearts();
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 40; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = randomPastelColor();
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        confetti.style.width = confetti.style.height = Math.random() * 10 + 6 + "px";
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function randomPastelColor() {
+      const colors = ["#ffb3b3", "#ffd6d6", "#ffc4c4", "#ffe0e0", "#fff0f0"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function playMusic() {
+      const music = document.getElementById("birthdaySong");
+      music.currentTime = 0;
+      music.play();
+    }
+
+    function createHearts() {
+      const modal = document.querySelector(".modal-content");
+      for (let i = 0; i < 6; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.bottom = "0px";
+        heart.style.animationDelay = (Math.random() * 1) + "s";
+        modal.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
